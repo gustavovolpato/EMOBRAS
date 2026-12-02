@@ -1,198 +1,231 @@
 <!DOCTYPE html>
-<!--
-    EMOBRAS - Empreiteira de Obras com Tijolo Ecológico
-    Página: Portfólio de obras (obras.html)
-    Tecnologias: HTML, CSS, JavaScript e Bootstrap
-    Autores: Gustavo Volpato e Gustavo Salazar
-    Disciplina: Desenvolvimento Front-End para Web - Universidade Positivo
--->
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio de obras | EMOBRAS</title>
-    <link rel="icon" href="img/emobras-icone.png">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/estilo.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obras | EMOBRAS – Casas de tijolo ecológico</title>
+  <meta name="description" content="Portfólio da EMOBRAS: fotos das casas de tijolo ecológico, mapa das obras em Curitiba, região e litoral, e a obra em andamento.">
+  <meta name="theme-color" content="#211b17">
+  <meta property="og:title" content="Obras | EMOBRAS – Casas de tijolo ecológico">
+  <meta property="og:description" content="Portfólio da EMOBRAS: fotos das casas de tijolo ecológico, mapa das obras em Curitiba, região e litoral, e a obra em andamento.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preload" href="fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <header>
-        <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
-            <div class="container">
-                <a class="navbar-brand" href="index.html">
-                    <img src="img/emobras-logo.png" alt="Logo EMOBRAS" class="logo-navbar">
-                </a>
+<header class="topo">
+  <div class="topo-barra">
+    <a href="index.html" aria-label="Emobras, página inicial"><img class="logo-img" src="img/emobras-logo.webp" alt="EMOBRAS – Tijolo ecológico" width="560" height="140"></a>
+    <nav class="topo-nav" aria-label="Principal"><a href="index.html">Início</a><a href="index.html#tijolo">O tijolo</a><a href="index.html#como">Como trabalhamos</a><a href="obras.html" aria-current="page">Obras</a><a href="obras.html#andamento">Obra em andamento</a></nav>
+    <div class="topo-dir">
+      <a class="botao botao-terra" href="#" data-zap="Olá! Vim pelo site da Emobras e quero um orçamento."><span class="botao-txt">Pedir orçamento<small>pelo WhatsApp</small></span><span class="botao-ponta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <button class="icone-botao hamb" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu-site" aria-controls="menu-site" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
 
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-                    aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+<div class="offcanvas offcanvas-end menu-site" tabindex="-1" id="menu-site" aria-labelledby="menu-site-titulo">
+  <div class="offcanvas-header">
+    <img id="menu-site-titulo" class="logo-img" src="img/emobras-logo.webp" alt="EMOBRAS" width="560" height="140">
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar menu"></button>
+  </div>
+  <div class="offcanvas-body">
+    <nav class="menu-links" aria-label="Menu">
+      <a href="index.html" data-bs-dismiss="offcanvas">Início</a><a href="index.html#tijolo" data-bs-dismiss="offcanvas">O tijolo</a><a href="index.html#como" data-bs-dismiss="offcanvas">Como trabalhamos</a><a href="obras.html" data-bs-dismiss="offcanvas">Obras</a><a href="obras.html#andamento" data-bs-dismiss="offcanvas">Obra em andamento</a>
+    </nav>
+    <div class="menu-pe">
+      <a class="botao botao-terra" href="#" data-zap="Olá! Vim pelo site da Emobras e quero um orçamento."><span class="botao-txt">Pedir orçamento<small>WhatsApp (41) 99533-2443</small></span><span class="botao-ponta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="mailto:emobras_te@hotmail.com">emobras_te@hotmail.com</a>
+    </div>
+  </div>
+</div>
 
-                <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav ms-auto align-items-lg-center">
-                        <li class="nav-item">
-                            <a class="nav-link" href="index.html">Início</a>
-                        </li>
+<main id="conteudo" tabindex="-1">
 
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                aria-expanded="false">A EMOBRAS</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="sobre.html">Sobre a empresa</a></li>
-                                <li><a class="dropdown-item" href="experiencia.html">Nossa experiência</a></li>
-                                <li><a class="dropdown-item" href="como-trabalhamos.html">Como trabalhamos</a></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" href="https://emobraspr.blogspot.com/" target="_blank">Nosso blog antigo ↗</a></li>
-                            </ul>
-                        </li>
-
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                aria-expanded="false">Tijolo ecológico</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="tijolo-ecologico.html">O que é</a></li>
-                                <li><a class="dropdown-item" href="vantagens.html">Vantagens</a></li>
-                                <li><a class="dropdown-item" href="comparativo.html">Ecológico x convencional</a></li>
-                            </ul>
-                        </li>
-
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown"
-                                aria-expanded="false">Obras</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item active" href="obras.html">Portfólio</a></li>
-                                <li><a class="dropdown-item" href="obra-atual.html">Obra em andamento</a></li>
-                                <li><a class="dropdown-item" href="galeria.html">Galeria de fotos</a></li>
-                            </ul>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="servicos.html">Serviços</a>
-                        </li>
-
-                        <li class="nav-item ms-lg-2">
-                            <a class="btn btn-orcamento" href="orcamento.html">Peça seu orçamento</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <main>
-
-        <section class="pagina-topo">
-            <div class="container">
-                <h1>Portfólio de obras</h1>
-                <p>Algumas das casas construídas pela EMOBRAS.</p>
-            </div>
-        </section>
-
-        <section class="secao">
-            <div class="container">
-                <div class="filtros">
-                    <button type="button" class="btn botao-filtro ativo" data-categoria="todas">Todas</button>
-                    <button type="button" class="btn botao-filtro" data-categoria="alto-padrao">Alto padrão</button>
-                    <button type="button" class="btn botao-filtro" data-categoria="litoral">Litoral</button>
-                    <button type="button" class="btn botao-filtro" data-categoria="baixo-custo">Baixo custo</button>
-                    <button type="button" class="btn botao-filtro" data-categoria="andamento">Em andamento</button>
-                </div>
-                <p id="contador-obras" class="text-center mb-4">5 obras encontradas</p>
-
-                <div class="row g-4">
-                    <div class="col-12 col-md-6 col-lg-4 obra-item" data-categoria="alto-padrao">
-                        <div class="card card-obra h-100">
-                            <img src="img/obra-quatro-barras.jpg" class="card-img-top" alt="Obra Quatro Barras">
-                            <div class="card-body">
-                                <span class="badge text-bg-light mb-2">Alto padrão · Quatro Barras - PR</span>
-                                <h2 class="card-title">Quatro Barras</h2>
-                                <p class="card-text">Casa térrea com pergolado, deck, lareira e churrasqueira, tudo em tijolo ecológico.</p>
-                                <a href="galeria.html?obra=quatro-barras" class="btn btn-sm btn-orcamento">Ver fotos</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-4 obra-item" data-categoria="litoral">
-                        <div class="card card-obra h-100">
-                            <img src="img/obra-matinhos.jpg" class="card-img-top" alt="Obra Matinhos">
-                            <div class="card-body">
-                                <span class="badge text-bg-light mb-2">Litoral · Matinhos - PR</span>
-                                <h2 class="card-title">Matinhos</h2>
-                                <p class="card-text">Sobrados no litoral com telhado verde, pergolado e churrasqueira em tijolo aparente.</p>
-                                <a href="galeria.html?obra=matinhos" class="btn btn-sm btn-orcamento">Ver fotos</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-4 obra-item" data-categoria="baixo-custo">
-                        <div class="card card-obra h-100">
-                            <img src="img/obra-shangrila.jpg" class="card-img-top" alt="Obra Shangrilá">
-                            <div class="card-body">
-                                <span class="badge text-bg-light mb-2">Baixo custo · Pontal do Paraná - PR</span>
-                                <h2 class="card-title">Shangrilá</h2>
-                                <p class="card-text">Casa de baixo custo com paredes em tijolo ecológico aparente.</p>
-                                <a href="galeria.html?obra=shangrila" class="btn btn-sm btn-orcamento">Ver fotos</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-4 obra-item" data-categoria="alto-padrao">
-                        <div class="card card-obra h-100">
-                            <img src="img/obra-edelweiss.jpg" class="card-img-top" alt="Obra Residencial Edelweiss">
-                            <div class="card-body">
-                                <span class="badge text-bg-light mb-2">Alto padrão · Pinheirinho, Curitiba</span>
-                                <h2 class="card-title">Residencial Edelweiss</h2>
-                                <p class="card-text">Sobrado em condomínio fechado, com acabamento de alto padrão.</p>
-                                <a href="galeria.html?obra=edelweiss" class="btn btn-sm btn-orcamento">Ver fotos</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-4 obra-item" data-categoria="andamento">
-                        <div class="card card-obra h-100">
-                            <img src="img/obra-atual.jpg" class="card-img-top" alt="Obra Abranches">
-                            <div class="card-body">
-                                <span class="badge text-bg-light mb-2">Em andamento · Curitiba - PR</span>
-                                <h2 class="card-title">Abranches</h2>
-                                <p class="card-text">A obra que estamos construindo agora. Acompanhe as etapas.</p>
-                                <a href="obra-atual.html" class="btn btn-sm btn-orcamento">Acompanhar obra</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="rodape">
-        <div class="container rodape-conteudo">
-            <div>
-                <img src="img/emobras-logo.png" alt="Logo EMOBRAS" class="logo-rodape">
-                <p>Empreiteira de obras com tijolo ecológico em Curitiba e região.</p>
-            </div>
-            <div>
-                <h2>Navegação</h2>
-                <ul>
-                    <li><a href="sobre.html">Sobre</a></li>
-                    <li><a href="obras.html">Obras</a></li>
-                    <li><a href="servicos.html">Serviços</a></li>
-                    <li><a href="orcamento.html">Orçamento</a></li>
-                </ul>
-            </div>
-            <div>
-                <h2>Contato</h2>
-                <ul>
-                    <li><a href="https://wa.me/5541995332443" target="_blank">(41) 99533-2443</a></li>
-                    <li><a href="mailto:kleberfontanavolpato@gmail.com">kleberfontanavolpato@gmail.com</a></li>
-                    <li>Curitiba - PR</li>
-                </ul>
-            </div>
+<section class="pagina-topo" aria-labelledby="ob-tit">
+  <div class="wrap">
+    <nav class="migalha" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><span>Obras</span></nav>
+    <div class="secao-cab secao-cab-lado" style="margin-bottom:0">
+      <div>
+        <p class="rotulo">Portfólio</p>
+        <h1 class="titulo" id="ob-tit">Obras de tijolo ecológico, <em>do campo à praia.</em></h1>
+      </div>
+      <div style="display:grid;gap:1.4rem">
+        <p class="chamada">Fotos das casas que construímos, o mapa com todas as obras desde 2011 e a obra que está em andamento agora.</p>
+        <div class="botoes">
+          <a class="botao botao-terra" href="#galeria" ><span class="botao-txt">Ver as fotos</span><span class="botao-ponta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="botao botao-linha" href="#andamento" ><span class="botao-txt">Obra em andamento</span><span class="botao-ponta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         </div>
-        <p class="rodape-copy">© 2026 EMOBRAS. Todos os direitos reservados.</p>
-    </footer>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/obras.js"></script>
+<section class="secao claro" id="galeria" aria-labelledby="gal-tit">
+  <div class="wrap">
+    <div class="secao-cab secao-cab-lado">
+      <div>
+        <p class="rotulo">Galeria</p>
+        <h2 class="titulo" id="gal-tit">Fotos <em>das obras.</em></h2>
+      </div>
+      <p class="chamada">Toque numa obra para ver todas as fotos. No computador, dá para passar com as setas do teclado.</p>
+    </div>
+    <div class="galeria-grade" id="galeria-grade"></div>
+  </div>
+</section>
+
+<section class="secao claro-2" id="mapa" aria-labelledby="mapa-tit">
+  <div class="wrap">
+    <div class="secao-cab secao-cab-lado">
+      <div>
+        <p class="rotulo">Onde construímos</p>
+        <h2 class="titulo" id="mapa-tit">Curitiba, região <em>e litoral.</em></h2>
+      </div>
+      <p class="chamada">Passe o mouse ou toque numa obra para ver onde ela fica e a que distância da nossa sede, na CIC.</p>
+    </div>
+    <div class="filtros" id="obras-filtros" role="group" aria-label="Filtrar obras"></div>
+    <div class="obras-mapa-grade">
+      <ol class="ol-lista" id="obras-lista" aria-label="Obras realizadas"></ol>
+      <div class="mapa" id="obras-mapa"></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="andamento" aria-labelledby="and-tit">
+  <div class="wrap">
+    <div class="secao-cab secao-cab-lado">
+      <div>
+        <p class="rotulo">Obra em andamento</p>
+        <h2 class="titulo" id="and-tit">Abranches, <em>Curitiba.</em></h2>
+      </div>
+      <p class="chamada">A casa que estamos construindo agora. Veja o vídeo da obra e como está cada etapa (atualizado em agosto de 2026).</p>
+    </div>
+    <div class="andamento">
+      <div>
+        <video controls preload="metadata" playsinline poster="img/obras/abranches-01.webp">
+          <source src="video/obra-atual.mp4" type="video/mp4">
+          Seu navegador não consegue reproduzir este vídeo.
+        </video>
+      </div>
+      <div>
+        <div class="etapas-obra">
+          <div class="etapa-obra">
+            <div class="linha-topo"><b>Fundação</b><span>Concluída · 100%</span></div>
+            <div class="progress" role="progressbar" aria-label="Fundação" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:100%"></div></div>
+          </div>
+          <div class="etapa-obra">
+            <div class="linha-topo"><b>Paredes</b><span>Concluída · 100%</span></div>
+            <div class="progress" role="progressbar" aria-label="Paredes" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:100%"></div></div>
+          </div>
+          <div class="etapa-obra">
+            <div class="linha-topo"><b>Telhado</b><span>Concluída · 100%</span></div>
+            <div class="progress" role="progressbar" aria-label="Telhado" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:100%"></div></div>
+          </div>
+          <div class="etapa-obra em-andamento">
+            <div class="linha-topo"><b>Instalações</b><span>Em andamento · 85%</span></div>
+            <div class="progress" role="progressbar" aria-label="Instalações" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:85%"></div></div>
+          </div>
+          <div class="etapa-obra em-andamento">
+            <div class="linha-topo"><b>Acabamento</b><span>Em andamento · 60%</span></div>
+            <div class="progress" role="progressbar" aria-label="Acabamento" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:60%"></div></div>
+          </div>
+        </div>
+        <div class="fotos-andamento">
+          <img src="img/obras/abranches-01.webp" alt="Obra no Abranches, fachada" loading="lazy">
+          <img src="img/obras/abranches-02.webp" alt="Obra no Abranches, outra vista" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao claro" aria-labelledby="cta-tit">
+  <div class="wrap faixa-cta">
+    <div>
+      <p class="rotulo">Orçamento sem compromisso</p>
+      <h2 class="titulo" id="cta-tit">A próxima obra <em>pode ser a sua.</em></h2>
+    </div>
+    <div class="botoes">
+      <a class="botao botao-terra" href="#" data-zap="Olá! Vim pelo site da Emobras e quero um orçamento."><span class="botao-txt">Pedir orçamento<small>WhatsApp (41) 99533-2443</small></span><span class="botao-ponta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="botao botao-claro" href="index.html#como" ><span class="botao-txt">Como trabalhamos</span><span class="botao-ponta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape-grade">
+      <div style="display:grid;gap:1rem;align-content:start">
+        <a class="rodape-marca" href="index.html" aria-label="Emobras, página inicial"><img src="img/emobras-icone.webp" alt="" width="160" height="141">EMOBRAS</a>
+        <p>Empreiteira de Curitiba especializada em casas de tijolo ecológico. Contrato direto com quem constrói, da fundação à entrega das chaves.</p>
+      </div>
+      <div>
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="index.html#tijolo">O tijolo</a></li>
+          <li><a href="index.html#como">Como trabalhamos</a></li>
+          <li><a href="index.html#comparativo">Comparativo</a></li>
+          <li><a href="obras.html">Obras</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Obras</h2>
+        <ul>
+          <li><a href="obras.html?obra=quatro-barras">Quatro Barras</a></li>
+          <li><a href="obras.html?obra=matinhos">Matinhos</a></li>
+          <li><a href="obras.html?obra=shangrila">Shangrilá</a></li>
+          <li><a href="obras.html#andamento">Obra em andamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contato</h2>
+        <ul>
+          <li><a href="#" data-zap="Olá! Vim pelo site da Emobras e quero um orçamento.">WhatsApp (41) 99533-2443</a></li>
+          <li><a href="mailto:emobras_te@hotmail.com">emobras_te@hotmail.com</a></li>
+          <li>CIC, Curitiba – PR</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <span>© <span data-ano>2026</span> EMOBRAS – Empreiteira de Obras Ecológicas</span>
+      <a href="https://github.com/gustavovolpato" target="_blank" rel="noopener">Site desenvolvido por Gustavo Volpato</a>
+    </div>
+  </div>
+</footer>
+
+<a class="zap-flutuante" href="#" data-zap="Olá! Vim pelo site da Emobras e quero um orçamento." aria-label="Pedir orçamento pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm-3.1 5.2c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.2 1.6 2 2.2.4.3.8.5 1.2.7.2.1.4.1.5-.1l.6-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3.1.3 0 1-.4 1.4-.4.5-1.3.9-2 .8-1.6-.2-3.4-1.2-4.7-2.6-1.2-1.2-2.1-2.7-2.3-4.1-.1-.7.2-1.6.7-2.1.2-.3.6-.5.9-.5z"/></svg></a>
+
+<div class="modal fade modal-galeria" id="galeria-modal" tabindex="-1" aria-labelledby="galeria-titulo" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="galeria-titulo">Fotos</h2>
+        <span class="galeria-contador ms-3"></span>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar galeria"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div id="galeria-carrossel" class="carousel slide">
+          <div class="carousel-inner"></div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#galeria-carrossel" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Foto anterior</span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#galeria-carrossel" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Próxima foto</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/main.js"></script>
 </body>
-
 </html>

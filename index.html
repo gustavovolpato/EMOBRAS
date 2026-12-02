@@ -1,215 +1,297 @@
 <!DOCTYPE html>
-<!--
-    EMOBRAS - Empreiteira de Obras com Tijolo Ecológico
-    Página: Início (index.html)
-    Autores: Gustavo Volpato e Gustavo Salazar
-    Disciplina: Desenvolvimento Front-End para Web - Universidade Positivo
--->
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMOBRAS | Construção com Tijolo Ecológico</title>
-    <link rel="icon" href="img/emobras-icone.png">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/estilo.css">
-    <style>
-        .destaque-titulo span {
-            color: var(--verde);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMOBRAS | Casas de tijolo ecológico em Curitiba</title>
+  <meta name="description" content="Empreiteira de Curitiba especializada em casas de tijolo ecológico. Contrato direto, da fundação à entrega das chaves.">
+  <meta name="theme-color" content="#211b17">
+  <meta property="og:title" content="EMOBRAS | Casas de tijolo ecológico em Curitiba">
+  <meta property="og:description" content="Empreiteira de Curitiba especializada em casas de tijolo ecológico. Contrato direto, da fundação à entrega das chaves.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preload" href="fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <header>
-        <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
-            <div class="container">
-                <a class="navbar-brand" href="index.html">
-                    <img src="img/emobras-logo.png" alt="Logo EMOBRAS" class="logo-navbar">
-                </a>
+<header class="topo">
+  <div class="topo-barra">
+    <a href="index.html" aria-label="Emobras, página inicial"><img class="logo-img" src="img/emobras-logo.webp" alt="EMOBRAS – Tijolo ecológico" width="560" height="140"></a>
+    <nav class="topo-nav" aria-label="Principal"><a href="index.html" aria-current="page">Início</a><a href="index.html#tijolo">O tijolo</a><a href="index.html#como">Como trabalhamos</a><a href="obras.html">Obras</a><a href="obras.html#andamento">Obra em andamento</a></nav>
+    <div class="topo-dir">
+      <a class="botao botao-terra" href="#" data-zap="Olá! Vim pelo site da Emobras e quero um orçamento."><span class="botao-txt">Pedir orçamento<small>pelo WhatsApp</small></span><span class="botao-ponta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <button class="icone-botao hamb" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu-site" aria-controls="menu-site" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
 
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-                    aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+<div class="offcanvas offcanvas-end menu-site" tabindex="-1" id="menu-site" aria-labelledby="menu-site-titulo">
+  <div class="offcanvas-header">
+    <img id="menu-site-titulo" class="logo-img" src="img/emobras-logo.webp" alt="EMOBRAS" width="560" height="140">
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar menu"></button>
+  </div>
+  <div class="offcanvas-body">
+    <nav class="menu-links" aria-label="Menu">
+      <a href="index.html" data-bs-dismiss="offcanvas">Início</a><a href="index.html#tijolo" data-bs-dismiss="offcanvas">O tijolo</a><a href="index.html#como" data-bs-dismiss="offcanvas">Como trabalhamos</a><a href="obras.html" data-bs-dismiss="offcanvas">Obras</a><a href="obras.html#andamento" data-bs-dismiss="offcanvas">Obra em andamento</a>
+    </nav>
+    <div class="menu-pe">
+      <a class="botao botao-terra" href="#" data-zap="Olá! Vim pelo site da Emobras e quero um orçamento."><span class="botao-txt">Pedir orçamento<small>WhatsApp (41) 99533-2443</small></span><span class="botao-ponta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="mailto:emobras_te@hotmail.com">emobras_te@hotmail.com</a>
+    </div>
+  </div>
+</div>
 
-                <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav ms-auto align-items-lg-center">
-                        <li class="nav-item">
-                            <a class="nav-link active" href="index.html">Início</a>
-                        </li>
+<main id="conteudo" tabindex="-1">
 
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                aria-expanded="false">A EMOBRAS</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="sobre.html">Sobre a empresa</a></li>
-                                <li><a class="dropdown-item" href="experiencia.html">Nossa experiência</a></li>
-                                <li><a class="dropdown-item" href="como-trabalhamos.html">Como trabalhamos</a></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" href="https://emobraspr.blogspot.com/" target="_blank">Nosso blog antigo ↗</a></li>
-                            </ul>
-                        </li>
+<section class="hero" aria-labelledby="hero-tit">
+  <div class="wrap hero-grade">
+    <div class="hero-txt">
+      <div>
+        <p class="hero-kicker" data-in>Curitiba e região</p>
+        <h1 class="hero-tit" id="hero-tit" data-in style="--d:.08s">Você moraria numa casa feita com <em>tijolo ecológico?</em></h1>
+      </div>
+      <p class="chamada" data-in style="--d:.16s">A EMOBRAS constrói casas mais rápidas, econômicas e sustentáveis. Você fecha direto com quem constrói, do projeto à entrega das chaves.</p>
+      <div class="botoes" data-in style="--d:.24s">
+        <a class="botao botao-terra" href="#" data-zap="Olá! Vim pelo site da Emobras e quero um orçamento."><span class="botao-txt">Pedir orçamento<small>Direto no WhatsApp</small></span><span class="botao-ponta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="botao botao-linha" href="obras.html" ><span class="botao-txt">Ver as obras<small>Portfólio com fotos</small></span><span class="botao-ponta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <p class="hero-nota" data-in style="--d:.32s"><span class="estrelas" aria-hidden="true">★★★★★</span><span><b>5,0 no Google</b> · 9 avaliações</span></p>
+    </div>
+    <figure class="hero-foto" data-in style="--d:.12s;margin:0">
+      <img src="img/destaque.webp" alt="Casa térrea de tijolo ecológico com deck e jardim, construída pela EMOBRAS" width="1400" height="1050" fetchpriority="high">
+      <figcaption class="hero-selo"><b>30+</b> anos construindo<br>em Curitiba e região</figcaption>
+    </figure>
+  </div>
+</section>
 
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                aria-expanded="false">Tijolo ecológico</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="tijolo-ecologico.html">O que é</a></li>
-                                <li><a class="dropdown-item" href="vantagens.html">Vantagens</a></li>
-                                <li><a class="dropdown-item" href="comparativo.html">Ecológico x convencional</a></li>
-                            </ul>
-                        </li>
+<section class="secao" style="padding-block:0 clamp(3rem,6vw,5rem)" aria-label="Números da EMOBRAS">
+  <div class="wrap">
+    <div class="numeros">
+      <div class="numero" data-in><b><span data-conta="30">30</span><small>+</small></b><span>anos na construção civil</span></div>
+      <div class="numero" data-in style="--d:.08s"><b><span data-conta="50">50</span><small>+</small></b><span>casas construídas</span></div>
+      <div class="numero" data-in style="--d:.16s"><b><span data-conta="8">8</span></b><span>cidades atendidas, de Curitiba ao litoral</span></div>
+      <div class="numero" data-in style="--d:.24s"><b><span data-conta="21">21</span><small>%</small></b><span>mais barata a mesma parede, contra a alvenaria comum*</span></div>
+    </div>
+    <p style="font-size:.8rem;margin-top:.8rem">* Material de uma parede de 2,7 × 3 m, estudo publicado em 2012. <a href="#comparativo" style="text-decoration:underline">Ver o comparativo</a></p>
+  </div>
+</section>
 
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                aria-expanded="false">Obras</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="obras.html">Portfólio</a></li>
-                                <li><a class="dropdown-item" href="obra-atual.html">Obra em andamento</a></li>
-                                <li><a class="dropdown-item" href="galeria.html">Galeria de fotos</a></li>
-                            </ul>
-                        </li>
+<section class="secao claro" id="tijolo" aria-labelledby="tj-tit">
+  <div class="wrap">
+    <div class="tijolo-grade">
+      <figure class="foto-arredondada" data-in style="margin:0">
+        <img src="img/obras/matinhos-05.webp" alt="Parede de tijolo ecológico aparente, com churrasqueira, em Matinhos" loading="lazy" width="960" height="806">
+      </figure>
+      <div>
+        <p class="rotulo">O tijolo</p>
+        <h2 class="titulo" id="tj-tit">Prensado, <em>não queimado.</em></h2>
+        <p class="chamada" style="margin-top:1rem">O tijolo ecológico é feito de solo, cimento e água, prensado em prensa hidráulica e curado à sombra. Sai com faces lisas e furos alinhados: a parede sobe nivelada e os canos passam por dentro.</p>
+        <ul class="vantagens">
+          <li class="vantagem" data-in style="--d:0.00s"><span class="ic-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><div><h3>Obra mais rápida</h3><p>Os tijolos se encaixam e a parede sobe no prumo.</p></div></li>
+          <li class="vantagem" data-in style="--d:0.05s"><span class="ic-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M4 11h16M8 15h3"/></svg></span><div><h3>Mais economia</h3><p>Menos argamassa, sem reboco e quase nada de entulho.</p></div></li>
+          <li class="vantagem" data-in style="--d:0.10s"><span class="ic-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19l8-8"/></svg></span><div><h3>Sem queima</h3><p>Feito de solo, cimento e água. Cura à sombra, sem forno.</p></div></li>
+          <li class="vantagem" data-in style="--d:0.15s"><span class="ic-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/></svg></span><div><h3>Conforto térmico</h3><p>Os furos do tijolo ajudam a isolar a casa.</p></div></li>
+          <li class="vantagem" data-in style="--d:0.20s"><span class="ic-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v6M17 3v6M5 9h14v3a7 7 0 0 1-14 0zM12 19v2"/></svg></span><div><h3>Instalações embutidas</h3><p>Canos e fios passam pelos furos, sem quebrar parede.</p></div></li>
+          <li class="vantagem" data-in style="--d:0.25s"><span class="ic-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l3-1 12-12-2-2L4 18zM14 6l2-2 4 4-2 2"/></svg></span><div><h3>Acabamento bonito</h3><p>A face do tijolo pode ficar aparente.</p></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grade-3" style="margin-top:clamp(2.5rem,5vw,4rem)">
+      <article class="cartao formato" data-in><div data-formato="inteiro"></div><h3>Tijolo inteiro</h3><p class="medida">15 × 30 × 7,5 cm</p><p>A peça base. Os dois furos se alinham e formam dutos de ponta a ponta.</p></article>
+      <article class="cartao formato" data-in style="--d:.08s"><div data-formato="meio"></div><h3>Meio tijolo</h3><p class="medida">15 × 15 × 7,5 cm</p><p>Fecha cantos e vãos, mantendo a amarração da parede sem cortar peça.</p></article>
+      <article class="cartao formato" data-in style="--d:.16s"><div data-formato="canaleta"></div><h3>Canaleta</h3><p class="medida">15 × 30 × 7,5 cm</p><p>Recebe ferro e graute e vira a viga da casa, sem tábua de forma.</p></article>
+    </div>
+  </div>
+</section>
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="servicos.html">Serviços</a>
-                        </li>
+<section class="secao escuro-2" id="como" aria-labelledby="como-tit">
+  <div class="wrap">
+    <div class="secao-cab secao-cab-lado">
+      <div>
+        <p class="rotulo">Como trabalhamos</p>
+        <h2 class="titulo" id="como-tit">Do primeiro contato <em>à chave.</em></h2>
+      </div>
+      <p class="chamada">Contrato fechado direto com o proprietário, sem intermediários, e equipe montada para cada etapa da obra.</p>
+    </div>
+    <ol class="passos passos-6">
+      <li class="passo" data-in><h3>Primeiro contato</h3><p>Você conta pelo WhatsApp o que quer construir e onde.</p></li>
+      <li class="passo" data-in style="--d:.06s"><h3>Visita ao terreno</h3><p>Conhecemos o local, o acesso e o projeto.</p></li>
+      <li class="passo" data-in style="--d:.12s"><h3>Orçamento</h3><p>Etapas da obra, prazo e valor de cada etapa.</p></li>
+      <li class="passo" data-in><h3>Fundação</h3><p>Brocas, sapatas e baldrame: é aqui que a modulação do tijolo começa.</p></li>
+      <li class="passo" data-in style="--d:.06s"><h3>Paredes e telhado</h3><p>O tijolo encaixa no tijolo, os canos sobem por dentro e a cinta de canaletas fecha no alto.</p></li>
+      <li class="passo" data-in style="--d:.12s"><h3>Entrega das chaves</h3><p>Esquadrias, acabamento e a casa pronta, com a mesma equipe do começo ao fim.</p></li>
+    </ol>
+  </div>
+</section>
 
-                        <li class="nav-item ms-lg-2">
-                            <a class="btn btn-orcamento" href="orcamento.html">Peça seu orçamento</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+<section class="secao claro-2" id="comparativo" aria-labelledby="conta-tit">
+  <div class="wrap">
+    <div class="secao-cab secao-cab-lado">
+      <div>
+        <p class="rotulo">Comparativo</p>
+        <h2 class="titulo" id="conta-tit">A mesma parede, <em>21% mais barata.</em></h2>
+      </div>
+      <p class="chamada">Uma parede de 2,7 m de altura por 3 m de comprimento nos dois sistemas, material por material. A diferença está no que o tijolo ecológico não precisa.</p>
+    </div>
+    <div class="ct-tabela" data-in>
+      <div class="ct-cab"><span>Etapa</span><span class="ct-eco-c">Tijolo ecológico</span><span>Alvenaria convencional</span></div>
+      <div class="ct-linha"><span class="ct-etapa">Parede</span><span class="ct-eco">360 tijolos 15 × 30, sem massa de cimento, areia e cal</span><span class="ct-conv">235 tijolos baianos com cimento, areia e cal</span></div>
+      <div class="ct-linha"><span class="ct-etapa">Pilares</span><span class="ct-eco">Ferro e graute dentro dos furos, sem tábua</span><span class="ct-conv">Caixaria de tábua, ripa e prego</span></div>
+      <div class="ct-linha"><span class="ct-etapa">Vigas</span><span class="ct-eco">Duas canaletas viram a viga, com metade do ferro</span><span class="ct-conv">Forma de tábua e o dobro de ferro</span></div>
+      <div class="ct-linha"><span class="ct-etapa">Reboco</span><span class="ct-eco">Não tem: a face do tijolo é o acabamento</span><span class="ct-conv">Cimento, areia e cal em toda a parede</span></div>
+      <div class="ct-linha"><span class="ct-etapa">Pintura</span><span class="ct-eco">Um galão de silicone impermeável</span><span class="ct-conv">Massa corrida, selador e tinta</span></div>
+      <div class="ct-linha ct-total"><span class="ct-etapa">Total</span><span class="ct-eco">R$ 340,97</span><span class="ct-conv">R$ 430,72</span></div>
+    </div>
+    <p class="ct-nota">Na mesma parede, o tijolo ecológico saiu 21% mais barato que a alvenaria convencional. Valores de material de um estudo publicado em 2012; o que vale até hoje é a proporção.</p>
+  </div>
+</section>
 
-    <main>
 
-        <section id="destaque">
-            <div class="container destaque-conteudo">
-                <div class="destaque-texto">
-                    <p class="etiqueta">Curitiba e região</p>
-                    <h1 class="destaque-titulo">Você moraria numa casa feita com <span>tijolo ecológico</span>?</h1>
-                    <p class="destaque-descricao">
-                        A EMOBRAS constrói casas mais rápidas, econômicas e sustentáveis.
-                        Você fecha direto com quem constrói, do projeto à entrega das chaves.
-                    </p>
-                    <div class="destaque-botoes">
-                        <a href="orcamento.html" class="btn btn-orcamento btn-lg">Quero um orçamento</a>
-                        <a href="tijolo-ecologico.html" class="btn btn-outline-secondary btn-lg">Conhecer o tijolo</a>
-                    </div>
-                </div>
-                <div class="destaque-imagem">
-                    <img src="img/destaque.jpg" alt="Casa térrea construída pela EMOBRAS em Quatro Barras">
-                </div>
-            </div>
-        </section>
+<section class="secao" id="para-quem" aria-labelledby="pq-tit">
+  <div class="wrap">
+    <div class="secao-cab secao-cab-lado">
+      <div>
+        <p class="rotulo">Para quem</p>
+        <h2 class="titulo" id="pq-tit">Uma casa para cada <em>terreno.</em></h2>
+      </div>
+      <p class="chamada">O método é o mesmo; o projeto muda com o lugar e com quem vai morar. Escolha o seu caso e fale direto com a gente.</p>
+    </div>
+    <div class="pq-grade">
+      <a class="pq-card" href="#" data-zap="Olá, Emobras! Vim pelo site e quero conversar sobre uma obra: casa de campo." data-in style="--d:0.00s">
+        <div class="pq-ilustra" style="--pq-fundo:linear-gradient(160deg,#3d4a2c,#2b231e)"><svg viewBox="0 0 160 100" aria-hidden="true"><path class="ln" d="M4 82 Q40 54 82 72 T156 64"/><path class="ch2" d="M20 82l10-28 10 28z"/><path class="ch2" d="M132 74l8-22 8 22z"/><path class="ch" d="M64 80V58l18-13 18 13v22z"/><rect x="77" y="66" width="9" height="14" fill="#2b231e"/><circle class="ln" cx="124" cy="22" r="8"/></svg></div>
+        <div class="pq-txt"><h3>Casa de campo</h3><p>Lareira, varanda e área verde para o fim de semana fora da cidade.</p><span class="link-seta">Pedir orçamento <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="pq-card" href="#" data-zap="Olá, Emobras! Vim pelo site e quero conversar sobre uma obra: casa no litoral." data-in style="--d:0.06s">
+        <div class="pq-ilustra" style="--pq-fundo:linear-gradient(160deg,#28474f,#2b231e)"><svg viewBox="0 0 160 100" aria-hidden="true"><circle class="ln" cx="126" cy="22" r="9"/><path class="ch" d="M36 72V50l18-14 18 14v22z"/><rect x="48" y="54" width="12" height="9" fill="#2b231e"/><path class="ln" d="M106 76q4-22-2-40M104 36q-14-6-22 4M104 36q12-8 22 0M104 36q-4-12-14-14M104 36q8-10 18-8"/><path class="ln" d="M4 86q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0"/></svg></div>
+        <div class="pq-txt"><h3>Casa no litoral</h3><p>Sem reboco para descascar com a umidade e a maresia da praia.</p><span class="link-seta">Pedir orçamento <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="pq-card" href="#" data-zap="Olá, Emobras! Vim pelo site e quero conversar sobre uma obra: condomínio." data-in style="--d:0.12s">
+        <div class="pq-ilustra" style="--pq-fundo:linear-gradient(160deg,#4a3a2e,#2b231e)"><svg viewBox="0 0 160 100" aria-hidden="true"><path class="ch" d="M18 86V42l24-16 24 16v44z"/><path class="ch" d="M78 86V34l30-20 30 20v52z" opacity=".8"/><rect x="28" y="48" width="28" height="18" fill="#cfe3ea" opacity=".75"/><rect x="92" y="40" width="32" height="22" fill="#cfe3ea" opacity=".75"/><rect x="100" y="68" width="16" height="18" fill="#2b231e"/><path class="ln" d="M6 86h148"/></svg></div>
+        <div class="pq-txt"><h3>Condomínio</h3><p>Tijolo aparente na fachada, vãos amplos de vidro e acabamento fino.</p><span class="link-seta">Pedir orçamento <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="pq-card" href="#" data-zap="Olá, Emobras! Vim pelo site e quero conversar sobre uma obra: ponto comercial." data-in style="--d:0.18s">
+        <div class="pq-ilustra" style="--pq-fundo:linear-gradient(160deg,#3b2f4a,#2b231e)"><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="ch" x="24" y="38" width="112" height="48" rx="2"/><path d="M20 38h120l-8-14H28z" fill="#f2e3d3"/><path class="ch2" d="M36 24h12l2 14H34zM60 24h12l2 14H58zM84 24h12l2 14H82zM108 24h12l2 14h-16z"/><rect x="34" y="50" width="44" height="26" fill="#cfe3ea" opacity=".75"/><rect x="94" y="50" width="26" height="36" fill="#2b231e"/><path class="ln" d="M6 86h148"/></svg></div>
+        <div class="pq-txt"><h3>Ponto comercial</h3><p>Obra rápida e limpa, para a loja abrir as portas mais cedo.</p><span class="link-seta">Pedir orçamento <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="pq-card" href="#" data-zap="Olá, Emobras! Vim pelo site e quero conversar sobre uma obra: casa de baixo custo." data-in style="--d:0.24s">
+        <div class="pq-ilustra" style="--pq-fundo:linear-gradient(160deg,#5a3a26,#2b231e)"><svg viewBox="0 0 160 100" aria-hidden="true"><path class="ch" d="M44 84V54l32-24 32 24v30z"/><rect x="68" y="62" width="16" height="22" fill="#2b231e"/><rect x="52" y="60" width="10" height="10" fill="#cfe3ea" opacity=".75"/><circle class="ln" cx="128" cy="34" r="8"/><path class="ln" d="M136 34h16M147 34v7M152 34v5"/><path class="ln" d="M6 84h148"/></svg></div>
+        <div class="pq-txt"><h3>Casa de baixo custo</h3><p>Primeira casa com parede que dispensa reboco e economiza material.</p><span class="link-seta">Pedir orçamento <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
 
-        <section class="secao">
-            <div class="container">
-                <h2 class="secao-titulo">Por que tijolo ecológico?</h2>
-                <p class="secao-subtitulo">O diferencial de todas as nossas obras.</p>
 
-                <div class="vantagens">
-                    <article class="vantagem">
-                        <div class="vantagem-icone">⏱</div>
-                        <h3>Obra mais rápida</h3>
-                        <p>Os tijolos se encaixam uns nos outros, o que acelera o levantamento das paredes.</p>
-                    </article>
-                    <article class="vantagem">
-                        <div class="vantagem-icone">💰</div>
-                        <h3>Mais economia</h3>
-                        <p>Menos desperdício de material e menos entulho no final da obra.</p>
-                    </article>
-                    <article class="vantagem">
-                        <div class="vantagem-icone">🌱</div>
-                        <h3>Sustentável</h3>
-                        <p>Feito de solo, cimento e água, sem queima em forno.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
+<section class="secao claro" aria-labelledby="obras-tit">
+  <div class="wrap">
+    <div class="secao-cab secao-cab-lado">
+      <div>
+        <p class="rotulo">Obras</p>
+        <h2 class="titulo" id="obras-tit">Algumas casas <em>que construímos.</em></h2>
+      </div>
+      <p class="chamada">Do campo ao litoral, cada obra registrada desde 2011. Veja as fotos e o mapa com todas elas no portfólio.</p>
+    </div>
+    <div class="galeria-grade">
+      <a class="galeria-card" href="obras.html?obra=quatro-barras" data-in style="--d:0.00s">
+        <img src="img/obras/quatro-barras-01.webp" alt="Casa em Quatro Barras" loading="lazy">
+        <span class="gc-qtd">Ver fotos</span>
+        <span class="gc-txt"><b>Casa em Quatro Barras</b><span>Alto padrão · 2013</span></span>
+      </a>
+      <a class="galeria-card" href="obras.html?obra=matinhos" data-in style="--d:0.06s">
+        <img src="img/obras/matinhos-01.webp" alt="Sobrados em Matinhos" loading="lazy">
+        <span class="gc-qtd">Ver fotos</span>
+        <span class="gc-txt"><b>Sobrados em Matinhos</b><span>Litoral · 2013</span></span>
+      </a>
+      <a class="galeria-card" href="obras.html?obra=shangrila" data-in style="--d:0.12s">
+        <img src="img/obras/shangrila-01.webp" alt="Casa em Shangrilá" loading="lazy">
+        <span class="gc-qtd">Ver fotos</span>
+        <span class="gc-txt"><b>Casa em Shangrilá</b><span>Baixo custo · 2012</span></span>
+      </a>
+    </div>
+    <div class="botoes" style="margin-top:1.8rem"><a class="botao botao-terra" href="obras.html" ><span class="botao-txt">Ver o portfólio completo<small>Fotos, mapa e obra em andamento</small></span><span class="botao-ponta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </div>
+</section>
 
-        <section class="secao secao-clara">
-            <div class="container">
-                <h2 class="secao-titulo">Obras em destaque</h2>
-                <p class="secao-subtitulo">Algumas das casas que já construímos.</p>
+<section class="secao claro-2" aria-labelledby="depo-tit">
+  <div class="wrap">
+    <div class="secao-cab">
+      <p class="rotulo">Avaliações</p>
+      <h2 class="titulo titulo-m" id="depo-tit">5,0 no Google, <em>com 9 avaliações.</em></h2>
+    </div>
+    <div class="grade-3">
+      <figure class="depo" data-in style="margin:0"><blockquote>Ótimo acabamento e rápida execução dos trabalhos, com resultado de casas no melhor estilo campeiro.</blockquote><figcaption class="depo-quem"><i aria-hidden="true">A</i><span><b>Acassio S.</b>Google</span></figcaption></figure>
+      <figure class="depo" data-in style="margin:0;--d:.08s"><blockquote>Ótimo serviço de alto padrão, melhor custo-benefício com tijolo ecológico e projetos sustentáveis.</blockquote><figcaption class="depo-quem"><i aria-hidden="true">G</i><span><b>Guilherme Vieira</b>Google</span></figcaption></figure>
+      <figure class="depo" data-in style="margin:0;--d:.16s"><blockquote>Um atendimento ótimo, serviço de extrema qualidade.</blockquote><figcaption class="depo-quem"><i aria-hidden="true">G</i><span><b>Gabriel Geraldo</b>Google</span></figcaption></figure>
+    </div>
+  </div>
+</section>
 
-                <div class="row g-4">
-                    <div class="col-12 col-md-4">
-                        <div class="card card-obra h-100">
-                            <img src="img/obra-quatro-barras.jpg" class="card-img-top" alt="Obra Quatro Barras">
-                            <div class="card-body">
-                                <h3 class="card-title">Quatro Barras</h3>
-                                <p class="card-text">Casa térrea com pergolado, deck, lareira e churrasqueira em tijolo ecológico.</p>
-                                <a href="galeria.html?obra=quatro-barras" class="btn btn-sm btn-orcamento">Ver fotos</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-4">
-                        <div class="card card-obra h-100">
-                            <img src="img/obra-matinhos.jpg" class="card-img-top" alt="Obra Matinhos">
-                            <div class="card-body">
-                                <h3 class="card-title">Matinhos</h3>
-                                <p class="card-text">Sobrados no litoral com telhado verde e tijolo aparente.</p>
-                                <a href="galeria.html?obra=matinhos" class="btn btn-sm btn-orcamento">Ver fotos</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-4">
-                        <div class="card card-obra h-100">
-                            <img src="img/obra-shangrila.jpg" class="card-img-top" alt="Obra Shangrilá">
-                            <div class="card-body">
-                                <h3 class="card-title">Shangrilá</h3>
-                                <p class="card-text">Casa de baixo custo em Pontal do Paraná, com paredes em tijolo ecológico.</p>
-                                <a href="galeria.html?obra=shangrila" class="btn btn-sm btn-orcamento">Ver fotos</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="secao" aria-labelledby="cta-tit">
+  <div class="wrap faixa-cta">
+    <div>
+      <p class="rotulo">Orçamento sem compromisso</p>
+      <h2 class="titulo" id="cta-tit">Vamos construir <em>a sua casa?</em></h2>
+    </div>
+    <div class="botoes">
+      <a class="botao botao-terra" href="#" data-zap="Olá! Vim pelo site da Emobras e quero um orçamento."><span class="botao-txt">Pedir orçamento<small>WhatsApp (41) 99533-2443</small></span><span class="botao-ponta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
 
-        <section class="chamada">
-            <div class="container chamada-conteudo">
-                <h2>Vamos construir a sua casa?</h2>
-                <a href="orcamento.html" class="btn btn-light btn-lg" style="color: #C4703F; font-weight: 600;">Pedir orçamento</a>
-            </div>
-        </section>
+</main>
 
-    </main>
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape-grade">
+      <div style="display:grid;gap:1rem;align-content:start">
+        <a class="rodape-marca" href="index.html" aria-label="Emobras, página inicial"><img src="img/emobras-icone.webp" alt="" width="160" height="141">EMOBRAS</a>
+        <p>Empreiteira de Curitiba especializada em casas de tijolo ecológico. Contrato direto com quem constrói, da fundação à entrega das chaves.</p>
+      </div>
+      <div>
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="index.html#tijolo">O tijolo</a></li>
+          <li><a href="index.html#como">Como trabalhamos</a></li>
+          <li><a href="index.html#comparativo">Comparativo</a></li>
+          <li><a href="obras.html">Obras</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Obras</h2>
+        <ul>
+          <li><a href="obras.html?obra=quatro-barras">Quatro Barras</a></li>
+          <li><a href="obras.html?obra=matinhos">Matinhos</a></li>
+          <li><a href="obras.html?obra=shangrila">Shangrilá</a></li>
+          <li><a href="obras.html#andamento">Obra em andamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contato</h2>
+        <ul>
+          <li><a href="#" data-zap="Olá! Vim pelo site da Emobras e quero um orçamento.">WhatsApp (41) 99533-2443</a></li>
+          <li><a href="mailto:emobras_te@hotmail.com">emobras_te@hotmail.com</a></li>
+          <li>CIC, Curitiba – PR</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <span>© <span data-ano>2026</span> EMOBRAS – Empreiteira de Obras Ecológicas</span>
+      <a href="https://github.com/gustavovolpato" target="_blank" rel="noopener">Site desenvolvido por Gustavo Volpato</a>
+    </div>
+  </div>
+</footer>
 
-    <footer class="rodape">
-        <div class="container rodape-conteudo">
-            <div>
-                <img src="img/emobras-logo.png" alt="Logo EMOBRAS" class="logo-rodape">
-                <p>Empreiteira de obras com tijolo ecológico em Curitiba e região.</p>
-            </div>
-            <div>
-                <h2>Navegação</h2>
-                <ul>
-                    <li><a href="sobre.html">Sobre</a></li>
-                    <li><a href="obras.html">Obras</a></li>
-                    <li><a href="servicos.html">Serviços</a></li>
-                    <li><a href="orcamento.html">Orçamento</a></li>
-                </ul>
-            </div>
-            <div>
-                <h2>Contato</h2>
-                <ul>
-                    <li><a href="https://wa.me/5541995332443" target="_blank">(41) 99533-2443</a></li>
-                    <li><a href="mailto:kleberfontanavolpato@gmail.com">kleberfontanavolpato@gmail.com</a></li>
-                    <li>Curitiba - PR</li>
-                </ul>
-            </div>
-        </div>
-        <p class="rodape-copy">© 2026 EMOBRAS. Todos os direitos reservados.</p>
-    </footer>
+<a class="zap-flutuante" href="#" data-zap="Olá! Vim pelo site da Emobras e quero um orçamento." aria-label="Pedir orçamento pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm-3.1 5.2c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.2 1.6 2 2.2.4.3.8.5 1.2.7.2.1.4.1.5-.1l.6-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3.1.3 0 1-.4 1.4-.4.5-1.3.9-2 .8-1.6-.2-3.4-1.2-4.7-2.6-1.2-1.2-2.1-2.7-2.3-4.1-.1-.7.2-1.6.7-2.1.2-.3.6-.5.9-.5z"/></svg></a>
 
-    <script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/main.js"></script>
 </body>
-
 </html>
