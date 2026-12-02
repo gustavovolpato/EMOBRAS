@@ -33,7 +33,7 @@ robots.txt  e sitemap.xml para o Google
 
 ## Como atualizar
 
-- **Nova obra:** adicione um item em `OBRAS`, no `js/dados.js`, e coloque as fotos em `img/obras/` (WebP, até 1600 px de largura). A primeira foto da lista é a capa.
+- **Nova obra:** adicione um item em `OBRAS`, no `js/dados.js`, e coloque as fotos em `img/obras/` (WebP, até 2000 px no lado maior). A primeira foto da lista é a capa e termina em `-01`; ela precisa de uma cópia menor (1000 px de largura) em `img/obras/mini/`, que é a usada nos cartões.
 - **Obra em andamento:** as porcentagens das etapas e a data ficam na seção `#andamento` do `obras.html`.
 - **Google Analytics:** cole o ID de medição (`G-...`) em `ANALYTICS_ID`, no `js/dados.js`. Com o ID preenchido, o site mostra o aviso de cookies e só carrega o Analytics depois que o visitante aceita. Cada clique nos botões de WhatsApp vira o evento `clique_whatsapp`.
 - **Nova página:** inclua o endereço no `sitemap.xml`.

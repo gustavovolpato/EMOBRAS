@@ -180,7 +180,7 @@ document.querySelectorAll("[data-passos]").forEach((caixa) => {
       fio.setAttribute("visibility", "hidden");
     }
     mapa.querySelector("#mp-foto").innerHTML = o.fotos.length
-      ? `<div class="foto-real"><img src="img/obras/${o.fotos[0]}.webp" alt="${o.nome}"></div>`
+      ? `<div class="foto-real"><img src="img/obras/mini/${o.fotos[0]}.webp" alt="${o.nome}"></div>`
       : `<div class="foto-slot"><span>sem foto</span></div>`;
     mapa.querySelector("#mp-nome").textContent = o.nome;
     mapa.querySelector("#mp-info").textContent =
@@ -225,7 +225,7 @@ document.querySelectorAll("[data-passos]").forEach((caixa) => {
   const comFotos = OBRAS.filter((o) => o.fotos.length);
   grade.innerHTML = comFotos.map((o, i) => `
     <button type="button" class="galeria-card${GALERIA_DESTAQUES.includes(o.id) ? " galeria-destaque" : ""}" data-obra="${o.id}" data-in style="--d:${(i % 3) * 0.06}s">
-      <img src="img/obras/${o.fotos[0]}.webp" alt="${o.nome}" loading="lazy">
+      <img src="img/obras/mini/${o.fotos[0]}.webp" alt="${o.nome}" loading="lazy">
       <span class="gc-qtd">${o.fotos.length} fotos</span>
       <span class="gc-txt"><b>${o.nome}</b><span>${o.local} · ${o.ano}</span></span>
     </button>`).join("");

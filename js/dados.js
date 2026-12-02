@@ -3,7 +3,8 @@
   Contato, obras (lista, mapa e galeria) e medição de visitas.
   Para incluir uma obra, adicione um item em OBRAS e coloque as fotos em img/obras/.
   lat/lon: coordenadas aproximadas do bairro/cidade, só para o mapa.
-  fotos: nomes dos arquivos em img/obras/ (sem extensão); a primeira é a capa. Vazio = obra sem galeria.
+  fotos: nomes dos arquivos em img/obras/ (sem extensão). A primeira é a capa e termina em -01;
+  ela também tem uma versão leve em img/obras/mini/, usada nos cartões. Vazio = obra sem galeria.
 */
 
 const EMOBRAS = {
@@ -39,7 +40,7 @@ const OBRAS = [
     fotos: ["matinhos-01", "matinhos-02", "matinhos-03", "matinhos-04", "matinhos-05", "matinhos-06", "matinhos-07", "matinhos-08", "matinhos-09"] },
   { id: "edelweiss", ano: 2012, nome: "Residencial Edelweiss", local: "Pinheirinho, Curitiba", tipo: "Condomínio", grupo: "residencial", lat: -25.52, lon: -49.3,
     texto: "Sobrado em condomínio fechado, com acabamento de alto padrão.",
-    fotos: ["edelweiss-01", "edelweiss-02", "edelweiss-03", "edelweiss-04"] },
+    fotos: [] },
   { id: "campo-magro", ano: 2014, nome: "Casa em Campo Magro", local: "Campo Magro", tipo: "Casa de descanso", grupo: "campo", lat: -25.368, lon: -49.451,
     texto: "Casa de descanso registrada da primeira fiada ao forro de madeira.",
     fotos: ["campo-magro-01", "campo-magro-02", "campo-magro-03", "campo-magro-04", "campo-magro-05", "campo-magro-06", "campo-magro-07", "campo-magro-08", "campo-magro-09"] },
@@ -51,8 +52,8 @@ const OBRAS = [
     texto: "Radier com a elétrica embutida e as primeiras fiadas de tijolo, registrados em 2023.",
     fotos: ["piraquara-01", "piraquara-02", "piraquara-03"] },
   { id: "colombo", ano: 2012, nome: "Prédio comercial em Colombo", local: "Colombo", tipo: "Comercial", grupo: "comercial", lat: -25.292, lon: -49.224,
-    texto: "Loja no térreo com pilares e paredes em tijolo ecológico aparente. Fotos antigas, em baixa resolução.",
-    fotos: ["colombo-01", "colombo-02", "colombo-03", "colombo-04", "colombo-05", "colombo-06", "colombo-07", "colombo-08", "colombo-09", "colombo-10", "colombo-11"] },
+    texto: "Loja no térreo com pilares e paredes em tijolo ecológico aparente.",
+    fotos: [] },
   { id: "shangrila", ano: 2012, nome: "Casa em Shangrilá", local: "Pontal do Paraná", tipo: "Baixo custo", grupo: "litoral", lat: -25.62, lon: -48.42,
     texto: "Casa de baixo custo com paredes em tijolo ecológico aparente.", fotos: [] },
   { id: "campo-largo", ano: 2013, nome: "Casa em Campo Largo", local: "Campo Largo", tipo: "Primeira casa", grupo: "residencial", lat: -25.459, lon: -49.528,
@@ -65,9 +66,10 @@ const OBRAS = [
     texto: "Acompanhamento técnico de obra com tijolo ecológico.", fotos: [] }
 ];
 
-/* Cartões que ocupam duas colunas na galeria. Com 9 obras com fotos e 3 destaques, a grade fecha certinho em 4 linhas;
-   a ordem dos cartões segue a ordem de OBRAS. */
-const GALERIA_DESTAQUES = ["abranches-sobrado", "quatro-barras", "campo-magro"];
+/* Cartões que ocupam duas colunas na galeria. Com 7 obras com fotos e 2 destaques, a grade fecha certinho em 3 linhas;
+   a ordem dos cartões segue a ordem de OBRAS.
+   Edelweiss e Colombo estão sem fotos na galeria: as que temos são de 320 px e ficam borradas. */
+const GALERIA_DESTAQUES = ["abranches-sobrado", "quatro-barras"];
 
 const GRUPOS_OBRA = [
   { id: "todas", nome: "Todas" },

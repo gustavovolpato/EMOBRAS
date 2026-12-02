@@ -513,8 +513,12 @@ a.cartao:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -24px rgb(
 .galeria-card .gc-txt span { font-size: .85rem; color: var(--texto-d); }
 .galeria-card .gc-qtd { position: absolute; top: .8rem; right: .8rem; z-index: 1; padding: .25rem .65rem; border-radius: 99px; font-size: .78rem; font-weight: 600; background: rgb(255 255 255 / .92); color: var(--tinta); }
 .galeria-destaque { grid-column: span 2; }
-@media (max-width: 61.99rem) { .galeria-grade { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 40rem) { .galeria-grade { grid-template-columns: 1fr; } .galeria-destaque { grid-column: auto; } }
+@media (max-width: 61.99rem) {
+  .galeria-grade { grid-template-columns: 1fr 1fr; }
+  /* com 7 obras na galeria, sobra um espaço no fim da grade de 2 colunas: o último cartão ocupa a linha toda */
+  .galeria-grade .galeria-card:last-child { grid-column: span 2; }
+}
+@media (max-width: 40rem) { .galeria-grade { grid-template-columns: 1fr; } .galeria-destaque, .galeria-grade .galeria-card:last-child { grid-column: auto; } }
 
 /* Modal da galeria (Bootstrap) */
 .modal-galeria .modal-content { background: var(--musgo); color: #fff; border: 0; border-radius: 18px; overflow: hidden; }
