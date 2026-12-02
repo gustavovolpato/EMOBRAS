@@ -3,8 +3,10 @@
   - topo que encolhe ao rolar
   - links de WhatsApp com mensagem pronta (atributo data-zap)
   - desenho dos formatos de tijolo
+  - etapas da obra com fotos ("Do chão ao telhado")
   - obras: lista + mapa de distâncias a partir da sede
   - galeria de fotos em modal (Bootstrap)
+  - aviso de cookies e Google Analytics (só se ANALYTICS_ID estiver preenchido em dados.js)
   - animações de entrada e contadores
 */
 
@@ -26,6 +28,14 @@ document.querySelectorAll("[data-zap]").forEach((a) => {
   a.href = linkZap(a.dataset.zap || "Olá! Vim pelo site da Emobras e quero um orçamento.");
   a.target = "_blank";
   a.rel = "noopener";
+  a.addEventListener("click", () => {
+    if (typeof window.gtag !== "function") return;
+    const lugar = a.closest("section[id], header, footer, .menu-site");
+    window.gtag("event", "clique_whatsapp", {
+      pagina: location.pathname,
+      local: a.classList.contains("zap-flutuante") ? "botao-flutuante" : lugar ? lugar.id || lugar.tagName.toLowerCase() : "pagina"
+    });
+  });
 });
 document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
@@ -53,6 +63,43 @@ document.querySelectorAll("[data-formato]").forEach((el) => {
   el.innerHTML = `<svg viewBox="0 0 200 110" aria-hidden="true">${tijoloSVG(FORMATOS[el.dataset.formato])}</svg>`;
 });
 
+/* ---------- Etapas da obra (abas com fotos) ---------- */
+document.querySelectorAll("[data-passos]").forEach((caixa) => {
+  const abas = [...caixa.querySelectorAll('[role="tab"]')];
+  const paineis = [...caixa.querySelectorAll('[role="tabpanel"]')];
+  const barra = caixa.querySelector(".op-barra span");
+  let atual = 0;
+
+  function ir(i, focar) {
+    atual = (i + abas.length) % abas.length;
+    abas.forEach((a, n) => {
+      a.setAttribute("aria-selected", String(n === atual));
+      a.tabIndex = n === atual ? 0 : -1;
+    });
+    paineis.forEach((p, n) => p.classList.toggle("ativo", n === atual));
+    if (barra) barra.style.width = ((atual + 1) / abas.length) * 100 + "%";
+    // no celular as abas rolam na horizontal: mantém a aba atual à vista
+    const lista = abas[atual].parentElement;
+    if (lista.scrollWidth > lista.clientWidth) {
+      lista.scrollTo({ left: abas[atual].offsetLeft - lista.clientWidth / 2 + abas[atual].offsetWidth / 2, behavior: "smooth" });
+    }
+    if (focar) abas[atual].focus();
+    // carrega a foto da próxima etapa antes de o visitante chegar nela
+    const prox = paineis[(atual + 1) % paineis.length].querySelector("img");
+    if (prox) prox.loading = "eager";
+  }
+
+  abas.forEach((a, n) => a.addEventListener("click", () => ir(n)));
+  caixa.querySelector('[role="tablist"]').addEventListener("keydown", (ev) => {
+    const teclas = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    if (ev.key in teclas) { ev.preventDefault(); ir(atual + teclas[ev.key], true); }
+    if (ev.key === "Home") { ev.preventDefault(); ir(0, true); }
+    if (ev.key === "End") { ev.preventDefault(); ir(abas.length - 1, true); }
+  });
+  caixa.querySelectorAll("[data-passo]").forEach((b) =>
+    b.addEventListener("click", () => ir(atual + Number(b.dataset.passo))));
+});
+
 /* ---------- Obras: lista + mapa de distâncias ---------- */
 (function obras() {
   const lista = document.getElementById("obras-lista");
@@ -75,7 +122,8 @@ document.querySelectorAll("[data-formato]").forEach((el) => {
   const dados = OBRAS.map((o, i) => ({ ...o, i, km: kmDe(o), p: o.lat == null ? null : xy(o) }));
   const txtKm = (o) => (o.km == null ? "região" : "≈ " + Math.round(o.km) + " km");
 
-  lista.innerHTML = dados.map((o) => `
+  // lista da mais recente para a mais antiga
+  lista.innerHTML = [...dados].sort((a, b) => b.ano - a.ano).map((o) => `
     <li data-grupo="${o.grupo}">
       <button type="button" class="ol-item" data-i="${o.i}" aria-pressed="false">
         <span class="ol-ano">${o.ano}</span>
@@ -106,7 +154,7 @@ document.querySelectorAll("[data-formato]").forEach((el) => {
     </svg>
     <div class="mapa-cartao" aria-live="polite">
       <div id="mp-foto"></div>
-      <div><b id="mp-nome"></b><small id="mp-info" style="white-space:pre-line"></small></div>
+      <div><b id="mp-nome"></b><small id="mp-info" style="white-space:pre-line"></small><span id="mp-link"></span></div>
     </div>`;
 
   const fio = mapa.querySelector("#mp-fio");
@@ -127,6 +175,9 @@ document.querySelectorAll("[data-formato]").forEach((el) => {
     mapa.querySelector("#mp-nome").textContent = o.nome;
     mapa.querySelector("#mp-info").textContent =
       `${o.local} · ${o.ano}\n${o.tipo} · ${o.km == null ? "local não informado" : txtKm(o) + " da sede"}`;
+    mapa.querySelector("#mp-link").innerHTML = o.fotos.length
+      ? `<a class="mp-ver" href="obras.html?obra=${o.id}" data-abrir-galeria="${o.id}">Ver ${o.fotos.length} fotos</a>`
+      : "";
   }
 
   lista.addEventListener("click", (ev) => { const b = ev.target.closest(".ol-item"); if (b) selecionar(+b.dataset.i); });
@@ -152,7 +203,7 @@ document.querySelectorAll("[data-formato]").forEach((el) => {
       if (primeiro) selecionar(+primeiro.dataset.i);
     });
   }
-  selecionar(0);
+  selecionar(+lista.querySelector(".ol-item").dataset.i);
 })();
 
 /* ---------- Galeria de fotos (modal + carrossel do Bootstrap) ---------- */
@@ -163,7 +214,7 @@ document.querySelectorAll("[data-formato]").forEach((el) => {
 
   const comFotos = OBRAS.filter((o) => o.fotos.length);
   grade.innerHTML = comFotos.map((o, i) => `
-    <button type="button" class="galeria-card${i === 1 ? " galeria-destaque" : ""}" data-obra="${o.id}" data-in style="--d:${(i % 3) * 0.06}s">
+    <button type="button" class="galeria-card${GALERIA_DESTAQUES.includes(o.id) ? " galeria-destaque" : ""}" data-obra="${o.id}" data-in style="--d:${(i % 3) * 0.06}s">
       <img src="img/obras/${o.fotos[0]}.webp" alt="${o.nome}" loading="lazy">
       <span class="gc-qtd">${o.fotos.length} fotos</span>
       <span class="gc-txt"><b>${o.nome}</b><span>${o.local} · ${o.ano}</span></span>
@@ -176,15 +227,23 @@ document.querySelectorAll("[data-formato]").forEach((el) => {
   const carrosselEl = modalEl.querySelector(".carousel");
   let total = 0;
 
+  // fotos antigas (pequenas) aparecem no máximo com o dobro do tamanho original, para não borrar
+  function limitar(img) {
+    if (img.naturalWidth && img.naturalWidth < 900) img.style.maxWidth = img.naturalWidth * 2 + "px";
+  }
+
   function abrir(id) {
     const o = OBRAS.find((x) => x.id === id);
-    if (!o) return;
+    if (!o || !o.fotos.length) return;
     total = o.fotos.length;
     titulo.textContent = o.nome;
     itens.innerHTML = o.fotos.map((f, i) => `
       <div class="carousel-item${i === 0 ? " active" : ""}">
-        <img src="img/obras/${f}.webp" alt="${o.nome}, foto ${i + 1} de ${o.fotos.length}">
+        <div class="gal-foto"><img src="img/obras/${f}.webp" alt="${o.nome}, foto ${i + 1} de ${o.fotos.length}"${i > 1 ? ' loading="lazy"' : ""}></div>
       </div>`).join("");
+    itens.querySelectorAll("img").forEach((img) => {
+      if (img.complete) limitar(img); else img.addEventListener("load", () => limitar(img), { once: true });
+    });
     contador.textContent = `foto 1 de ${total}`;
     bootstrap.Carousel.getOrCreateInstance(carrosselEl, { interval: false, keyboard: true }).to(0);
     modal.show();
@@ -192,6 +251,8 @@ document.querySelectorAll("[data-formato]").forEach((el) => {
 
   carrosselEl.addEventListener("slid.bs.carousel", (ev) => {
     contador.textContent = `foto ${ev.to + 1} de ${total}`;
+    const prox = itens.children[ev.to + 1];
+    if (prox) prox.querySelector("img").loading = "eager";
   });
   modalEl.addEventListener("keydown", (ev) => {
     const c = bootstrap.Carousel.getOrCreateInstance(carrosselEl);
@@ -202,12 +263,72 @@ document.querySelectorAll("[data-formato]").forEach((el) => {
     const b = ev.target.closest("[data-obra]");
     if (b) abrir(b.dataset.obra);
   });
-  document.querySelectorAll("[data-abrir-galeria]").forEach((a) =>
-    a.addEventListener("click", (ev) => { ev.preventDefault(); abrir(a.dataset.abrirGaleria); }));
+  // links "Ver fotos" (inclusive os criados depois, no cartão do mapa)
+  document.addEventListener("click", (ev) => {
+    const a = ev.target.closest("[data-abrir-galeria]");
+    if (!a) return;
+    ev.preventDefault();
+    abrir(a.dataset.abrirGaleria);
+  });
 
   // Abre direto pelo endereço: obras.html?obra=matinhos
   const pedido = new URLSearchParams(location.search).get("obra");
   if (pedido) abrir(pedido);
+})();
+
+/* ---------- Aviso de cookies + Google Analytics 4 ---------- */
+(function medicao() {
+  if (typeof ANALYTICS_ID === "undefined" || !ANALYTICS_ID) return;
+  const CHAVE = "emobras-cookies";
+  const ler = () => { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } };
+  const gravar = (v) => { try { localStorage.setItem(CHAVE, v); } catch (e) { /* navegação privada */ } };
+
+  function carregar() {
+    if (typeof window.gtag === "function") return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", ANALYTICS_ID);
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ANALYTICS_ID);
+    document.head.appendChild(s);
+  }
+
+  function aviso() {
+    if (document.querySelector(".aviso-cookies")) return;
+    const el = document.createElement("div");
+    el.className = "aviso-cookies";
+    el.setAttribute("role", "region");
+    el.setAttribute("aria-label", "Aviso de cookies");
+    el.innerHTML = `
+      <p>Usamos cookies do Google Analytics só para contar visitas e cliques no WhatsApp, se você deixar. <a href="privacidade.html">Saiba mais</a></p>
+      <div class="aviso-botoes">
+        <button type="button" data-escolha="nao">Recusar</button>
+        <button type="button" data-escolha="sim" class="aceitar">Aceitar</button>
+      </div>`;
+    el.addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-escolha]");
+      if (!b) return;
+      gravar(b.dataset.escolha);
+      if (b.dataset.escolha === "sim") {
+        carregar();
+      } else if (typeof window.gtag === "function") {
+        // recusou depois de ter aceitado: recarrega a página sem o Analytics
+        location.reload();
+      }
+      el.remove();
+    });
+    document.body.appendChild(el);
+  }
+
+  const escolha = ler();
+  if (escolha === "sim") carregar();
+  else if (escolha !== "nao") aviso();
+  document.querySelectorAll("[data-cookies]").forEach((b) => {
+    b.hidden = false;
+    b.addEventListener("click", aviso);
+  });
 })();
 
 /* ---------- Animações de entrada e contadores ---------- */

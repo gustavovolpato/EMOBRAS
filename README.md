@@ -1,11 +1,14 @@
 # EMOBRAS – Casas de tijolo ecológico
 
 Site da EMOBRAS, empreiteira de Curitiba especializada em casas de tijolo ecológico.
+No ar em **https://www.emobras.eco.br** (GitHub Pages com domínio próprio).
 
 ## Páginas
 
-- **`index.html`** – apresentação: o tijolo e suas vantagens, como trabalhamos, comparativo de custo com a alvenaria convencional, perfis de obra e avaliações.
+- **`index.html`** – apresentação: o tijolo e suas vantagens, como trabalhamos (com as etapas da obra em fotos reais, do chão ao telhado), comparativo de custo com a alvenaria convencional, perfis de obra e avaliações.
 - **`obras.html`** – portfólio: galeria de fotos por obra (modal com carrossel), lista de obras com mapa de distâncias a partir da sede e a obra em andamento (vídeo e etapas).
+- **`privacidade.html`** – aviso de privacidade (LGPD).
+- **`404.html`** – página para endereços que não existem.
 
 Todos os botões de orçamento abrem o WhatsApp da empresa com a mensagem pronta.
 
@@ -19,14 +22,21 @@ Todos os botões de orçamento abrem o WhatsApp da empresa com a mensagem pronta
 ## Estrutura
 
 ```
-css/      bootstrap.min.css + estilo.css
-js/       bootstrap.bundle.min.js, dados.js (obras e contato), main.js (comportamento)
-img/      logo, foto de destaque e img/obras/ com as fotos de cada obra
-video/    vídeo da obra em andamento
-fonts/    Inter
+css/        bootstrap.min.css + estilo.css
+js/         bootstrap.bundle.min.js, dados.js (contato, obras, Analytics), main.js (comportamento)
+img/        logo, ícones, imagem de compartilhamento e img/obras/ com as fotos de cada obra
+video/      vídeo da obra em andamento
+fonts/      Inter
+CNAME       domínio do GitHub Pages (www.emobras.eco.br)
+robots.txt  e sitemap.xml para o Google
 ```
 
-Para incluir uma obra, adicione um item em `js/dados.js` e coloque as fotos em `img/obras/`.
+## Como atualizar
+
+- **Nova obra:** adicione um item em `OBRAS`, no `js/dados.js`, e coloque as fotos em `img/obras/` (WebP, até 1600 px de largura). A primeira foto da lista é a capa.
+- **Obra em andamento:** as porcentagens das etapas e a data ficam na seção `#andamento` do `obras.html`.
+- **Google Analytics:** cole o ID de medição (`G-...`) em `ANALYTICS_ID`, no `js/dados.js`. Com o ID preenchido, o site mostra o aviso de cookies e só carrega o Analytics depois que o visitante aceita. Cada clique nos botões de WhatsApp vira o evento `clique_whatsapp`.
+- **Nova página:** inclua o endereço no `sitemap.xml`.
 
 ## Versão acadêmica
 
