@@ -500,7 +500,7 @@ a.cartao:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -24px rgb(
 .mapa-cartao .foto-real img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Galeria de obras */
-.galeria-grade { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(14rem, 22vw, 19rem); gap: 1rem; }
+.galeria-grade { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(14rem, 22vw, 19rem); grid-auto-flow: dense; gap: 1rem; }
 .galeria-card {
   position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 18px; overflow: hidden;
   height: 100%; text-align: left; color: #fff; background: var(--musgo-2); box-shadow: var(--sombra);
@@ -536,7 +536,9 @@ a.cartao:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -24px rgb(
 .etapa-obra .progress-bar { background: var(--folha); }
 .etapa-obra.em-andamento .progress-bar { background: var(--terra); }
 .fotos-andamento { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1.4rem; }
-.fotos-andamento img { border-radius: 12px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.fotos-andamento a { display: block; border-radius: 12px; overflow: hidden; }
+.fotos-andamento img { aspect-ratio: 1; object-fit: cover; width: 100%; transition: transform .6s var(--ease); }
+.fotos-andamento a:hover img { transform: scale(1.04); }
 @media (max-width: 61.99rem) { .andamento { grid-template-columns: 1fr; } }
 
 .mapa-cartao .mp-ver { display: inline-block; margin-top: .3rem; font-size: .8rem; font-weight: 700; color: var(--terra-e); text-decoration: underline; text-underline-offset: 2px; }

@@ -120,6 +120,16 @@ document.querySelectorAll("[data-passos]").forEach((caixa) => {
     y: CY - (o.lat - SEDE.lat) * 110.57 * ESC
   });
   const dados = OBRAS.map((o, i) => ({ ...o, i, km: kmDe(o), p: o.lat == null ? null : xy(o) }));
+  // obras vizinhas (mesmo bairro) ficariam uma em cima da outra: afasta o ponto só no desenho
+  const ocupados = [];
+  dados.forEach((o) => {
+    if (!o.p) return;
+    const base = o.p;
+    for (let t = 0; t < 12 && ocupados.some((q) => Math.hypot(q.x - o.p.x, q.y - o.p.y) < 11); t++) {
+      o.p = { x: base.x + Math.cos(t * 2.4) * 12, y: base.y + Math.sin(t * 2.4) * 12 };
+    }
+    ocupados.push(o.p);
+  });
   const txtKm = (o) => (o.km == null ? "região" : "≈ " + Math.round(o.km) + " km");
 
   // lista da mais recente para a mais antiga
