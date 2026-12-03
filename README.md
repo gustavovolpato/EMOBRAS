@@ -1,7 +1,7 @@
 # EMOBRAS – Casas de tijolo ecológico
 
 Site da EMOBRAS, empreiteira de Curitiba especializada em casas de tijolo ecológico.
-No ar em **https://www.emobras.eco.br** (GitHub Pages com domínio próprio).
+No ar em **https://emobras.eco.br** (GitHub Pages com domínio próprio).
 
 ## Páginas
 
@@ -27,7 +27,7 @@ js/         bootstrap.bundle.min.js, dados.js (contato, obras, Analytics), main.
 img/        logo, ícones, imagem de compartilhamento e img/obras/ com as fotos de cada obra
 video/      vídeo da obra em andamento
 fonts/      Inter
-CNAME       domínio do GitHub Pages (www.emobras.eco.br)
+CNAME       domínio do GitHub Pages (emobras.eco.br)
 robots.txt  e sitemap.xml para o Google
 ```
 

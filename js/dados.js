@@ -11,7 +11,7 @@ const EMOBRAS = {
   whatsapp: "5541995332443",
   whatsappTexto: "(41) 99533-2443",
   email: "emobras_te@hotmail.com",
-  site: "https://www.emobras.eco.br/"
+  site: "https://emobras.eco.br/"
 };
 
 /*
