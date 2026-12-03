@@ -44,32 +44,22 @@ const OBRAS = [
   { id: "campo-magro", ano: 2014, nome: "Casa em Campo Magro", local: "Campo Magro", tipo: "Casa de descanso", grupo: "campo", lat: -25.368, lon: -49.451,
     texto: "Casa de descanso registrada da primeira fiada ao forro de madeira.",
     fotos: ["campo-magro-01", "campo-magro-02", "campo-magro-03", "campo-magro-04", "campo-magro-05", "campo-magro-06", "campo-magro-07", "campo-magro-08", "campo-magro-09"] },
-  { id: "campo-largo-2015", ano: 2015, nome: "Fundação em Campo Largo", local: "Campo Largo", tipo: "Fundação", grupo: "campo", lat: -25.44, lon: -49.51,
+  { id: "campo-largo-2015", ano: 2015, nome: "Fundação de casa em Campo Largo", local: "Campo Largo", tipo: "Fundação", grupo: "campo", lat: -25.44, lon: -49.51,
     texto: "A fundação passo a passo: terreno, formas do baldrame, contrapiso e primeiras fiadas.",
     fotos: ["campo-largo-2015-01", "campo-largo-2015-02", "campo-largo-2015-03", "campo-largo-2015-04", "campo-largo-2015-05", "campo-largo-2015-06",
             "campo-largo-2015-07", "campo-largo-2015-08", "campo-largo-2015-09", "campo-largo-2015-10", "campo-largo-2015-11", "campo-largo-2015-12"] },
-  { id: "piraquara", ano: 2023, nome: "Casa em Piraquara", local: "Piraquara", tipo: "Residencial", grupo: "residencial", lat: -25.442, lon: -49.063,
+  { id: "piraquara", ano: 2023, nome: "Fundação de casa em Piraquara", local: "Piraquara", tipo: "Residencial", grupo: "residencial", lat: -25.442, lon: -49.063,
     texto: "Radier com a elétrica embutida e as primeiras fiadas de tijolo, registrados em 2023.",
     fotos: ["piraquara-01", "piraquara-02", "piraquara-03"] },
   { id: "colombo", ano: 2012, nome: "Prédio comercial em Colombo", local: "Colombo", tipo: "Comercial", grupo: "comercial", lat: -25.292, lon: -49.224,
-    texto: "Loja no térreo com pilares e paredes em tijolo ecológico aparente.",
-    fotos: [] },
-  { id: "shangrila", ano: 2012, nome: "Casa em Shangrilá", local: "Pontal do Paraná", tipo: "Baixo custo", grupo: "litoral", lat: -25.62, lon: -48.42,
-    texto: "Casa de baixo custo com paredes em tijolo ecológico aparente.", fotos: [] },
-  { id: "campo-largo", ano: 2013, nome: "Casa em Campo Largo", local: "Campo Largo", tipo: "Primeira casa", grupo: "residencial", lat: -25.459, lon: -49.528,
-    texto: "Da fundação à chave, com a mesma equipe.", fotos: [] },
-  { id: "santa-felicidade", ano: 2012, nome: "Casa em Santa Felicidade", local: "Santa Felicidade, Curitiba", tipo: "Residencial", grupo: "residencial", lat: -25.4, lon: -49.33,
-    texto: "Residência em Curitiba.", fotos: [] },
-  { id: "barreirinha", ano: 2011, nome: "Casa na Barreirinha", local: "Barreirinha, Curitiba", tipo: "Residencial", grupo: "residencial", lat: -25.37, lon: -49.26,
-    texto: "Residência em Curitiba.", fotos: [] },
-  { id: "sao-francisco", ano: 2013, nome: "Assessoria em São Francisco do Sul", local: "São Francisco do Sul, SC", tipo: "Assessoria técnica", grupo: "comercial", lat: -26.243, lon: -48.638,
-    texto: "Acompanhamento técnico de obra com tijolo ecológico.", fotos: [] }
+    texto: "Pavimento superior de um prédio comercial, com paredes em tijolo ecológico aparente sobre as lojas do térreo.",
+    fotos: ["colombo-01", "colombo-02", "colombo-03", "colombo-04", "colombo-05", "colombo-06", "colombo-07", "colombo-08", "colombo-09", "colombo-10", "colombo-11", "colombo-12"] }
 ];
 
-/* Cartões que ocupam duas colunas na galeria. Com 8 obras com fotos e 4 destaques, a grade fecha certinho em 4 linhas;
-   a ordem dos cartões segue a ordem de OBRAS.
-   Colombo está sem fotos na galeria: as que temos são de 320 px e ficam borradas. */
-const GALERIA_DESTAQUES = ["abranches-sobrado", "quatro-barras", "campo-magro", "piraquara"];
+/* Cartões que ocupam duas colunas na galeria. Com 9 obras e 3 destaques, a grade fecha certinho:
+   4 linhas de 3 no computador e 6 linhas de 2 no tablet. A ordem dos cartões segue a ordem de OBRAS.
+   Só entram no site as obras que têm fotos. */
+const GALERIA_DESTAQUES = ["abranches-sobrado", "quatro-barras", "campo-magro"];
 
 const GRUPOS_OBRA = [
   { id: "todas", nome: "Todas" },

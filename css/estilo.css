@@ -432,6 +432,10 @@ a.cartao:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -24px rgb(
 /* Formatos de tijolo */
 .formato svg { height: 84px; width: auto; }
 .formato .medida { font-size: .86rem; font-weight: 600; color: var(--terra); }
+.fm-frente { fill: var(--terra); }
+.fm-topo { fill: #dc9468; }
+.fm-lado { fill: var(--terra-e); }
+.fm-furo { fill: var(--musgo-2); }
 
 /* ---------- Rodapé ---------- */
 .rodape { background: var(--musgo); border-top: 4px solid var(--terra); padding: clamp(3.2rem, 6vw, 5rem) 0 2rem; color: var(--texto-d); font-size: .94rem; }
@@ -513,19 +517,15 @@ a.cartao:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -24px rgb(
 .galeria-card .gc-txt span { font-size: .85rem; color: var(--texto-d); }
 .galeria-card .gc-qtd { position: absolute; top: .8rem; right: .8rem; z-index: 1; padding: .25rem .65rem; border-radius: 99px; font-size: .78rem; font-weight: 600; background: rgb(255 255 255 / .92); color: var(--tinta); }
 .galeria-destaque { grid-column: span 2; }
-@media (max-width: 61.99rem) {
-  .galeria-grade { grid-template-columns: 1fr 1fr; }
-  /* com 7 obras na galeria, sobra um espaço no fim da grade de 2 colunas: o último cartão ocupa a linha toda */
-  .galeria-grade .galeria-card:last-child { grid-column: span 2; }
-}
-@media (max-width: 40rem) { .galeria-grade { grid-template-columns: 1fr; } .galeria-destaque, .galeria-grade .galeria-card:last-child { grid-column: auto; } }
+@media (max-width: 61.99rem) { .galeria-grade { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 40rem) { .galeria-grade { grid-template-columns: 1fr; } .galeria-destaque { grid-column: auto; } }
 
 /* Modal da galeria (Bootstrap) */
 .modal-galeria .modal-content { background: var(--musgo); color: #fff; border: 0; border-radius: 18px; overflow: hidden; }
 .modal-galeria .modal-header { border-bottom: 1px solid var(--linha); }
 .modal-galeria .modal-title { font-weight: 800; letter-spacing: -.02em; }
-.modal-galeria .gal-foto { height: min(72vh, 46rem); display: grid; place-items: center; background: #120e0c; }
-.modal-galeria .gal-foto img { width: 100%; height: 100%; object-fit: contain; }
+.modal-galeria .gal-foto { height: min(72vh, 46rem); display: flex; align-items: center; justify-content: center; background: #120e0c; }
+.modal-galeria .gal-foto img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
 .modal-galeria .carousel-control-prev, .modal-galeria .carousel-control-next { width: 12%; }
 .modal-galeria .galeria-contador { font-size: .85rem; color: var(--texto-d); }
 
