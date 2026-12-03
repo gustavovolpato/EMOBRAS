@@ -143,19 +143,28 @@ document.querySelectorAll("[data-passos]").forEach((caixa) => {
       </button>
     </li>`).join("");
 
+  // rótulos dos anéis na diagonal (embaixo à direita), para não ficarem fora do enquadramento
+  const ANG = 35 * RAD;
   const aneis = [25, 50, 100].map((km) =>
     `<circle class="mp-anel" cx="${CX}" cy="${CY}" r="${km * ESC}"/>` +
-    `<text class="mp-km" x="${CX + km * ESC + 5}" y="${CY - 5}">${km} km</text>`).join("");
+    `<text class="mp-km" x="${(CX + Math.cos(ANG) * km * ESC + 6).toFixed(1)}" y="${(CY + Math.sin(ANG) * km * ESC + 4).toFixed(1)}">${km} km</text>`).join("");
   const pontos = dados.filter((o) => o.p).map((o) =>
     `<g class="mp-ponto" data-i="${o.i}" data-grupo="${o.grupo}">` +
     `<circle class="alvo" cx="${o.p.x.toFixed(1)}" cy="${o.p.y.toFixed(1)}" r="16"/>` +
     `<circle class="vis" cx="${o.p.x.toFixed(1)}" cy="${o.p.y.toFixed(1)}" r="6.5"/></g>`).join("");
 
+  // enquadra só a área com obras (sede, pontos e o nome da sede), com folga em cima para a legenda
+  const xs = [CX - 60, CX + 40, ...dados.filter((o) => o.p).map((o) => o.p.x)];
+  const ys = [CY - 20, CY + 40, ...dados.filter((o) => o.p).map((o) => o.p.y)];
+  const vb = { x: Math.min(...xs) - 28, y: Math.min(...ys) - 60 };
+  vb.w = Math.max(...xs) + 40 - vb.x;
+  vb.h = Math.max(...ys) + 30 - vb.y;
+
   mapa.innerHTML = `
     <span class="mapa-legenda">Distância em linha reta da sede</span>
-    <svg viewBox="0 0 500 520" role="img" aria-label="Mapa de distâncias das obras a partir da sede da Emobras, na CIC, em Curitiba">
+    <svg viewBox="${vb.x.toFixed(0)} ${vb.y.toFixed(0)} ${vb.w.toFixed(0)} ${vb.h.toFixed(0)}" role="img" aria-label="Mapa de distâncias das obras a partir da sede da Emobras, na CIC, em Curitiba">
       ${aneis}
-      <g transform="translate(462 44)"><path class="mp-norte" d="M0 -16 L7 8 L0 3 L-7 8 Z"/><text class="mp-norte-t" x="-4" y="24">N</text></g>
+      <g transform="translate(${(vb.x + vb.w - 26).toFixed(0)} ${(vb.y + 34).toFixed(0)})"><path class="mp-norte" d="M0 -16 L7 8 L0 3 L-7 8 Z"/><text class="mp-norte-t" x="-4" y="24">N</text></g>
       <line class="mp-fio" id="mp-fio" x1="${CX}" y1="${CY}" x2="${CX}" y2="${CY}" visibility="hidden"/>
       <circle class="mp-sede-halo" cx="${CX}" cy="${CY}" r="16"/>
       <circle class="mp-sede" cx="${CX}" cy="${CY}" r="7"/>

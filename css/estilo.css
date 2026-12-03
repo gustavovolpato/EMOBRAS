@@ -304,7 +304,7 @@ a.cartao:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -24px rgb(
 .filtros button[aria-pressed="true"] { background: var(--terra); color: #fff; box-shadow: none; }
 
 /* ---------- Obras: lista + mapa de distâncias ---------- */
-.obras-mapa-grade { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
+.obras-mapa-grade { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
 .ol-lista { display: grid; gap: .45rem; }
 .ol-lista li[hidden] { display: none; }
 .ol-item {
@@ -337,7 +337,7 @@ a.cartao:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -24px rgb(
 }
 .mapa svg { width: 100%; height: auto; }
 .mp-anel { fill: none; stroke: rgb(250 246 241 / .22); stroke-width: 1.2; stroke-dasharray: 3 6; }
-.mp-km { fill: var(--texto-d); font: 600 12px var(--f-sans); }
+.mp-km { fill: var(--texto-d); font: 600 13px var(--f-sans); }
 .mp-sede { fill: var(--folha); }
 .mp-sede-halo { fill: rgb(109 179 63 / .2); }
 .mp-sede-t { fill: #fff; font: 600 13px var(--f-sans); }
@@ -361,7 +361,7 @@ a.cartao:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -24px rgb(
 .mapa-legenda { position: absolute; left: 1rem; top: 1rem; font-size: .78rem; padding: .3rem .65rem; border-radius: 99px; background: rgb(250 246 241 / .08); }
 @media (max-width: 61.99rem) {
   .obras-mapa-grade { grid-template-columns: 1fr; }
-  .mapa { position: relative; top: 0; order: -1; }
+  .mapa { position: relative; top: 0; order: -1; width: 100%; max-width: 26rem; margin-inline: auto; }
   .mapa-cartao { position: relative; left: auto; bottom: auto; width: auto; margin: -.5rem 1rem 1rem; }
 }
 
