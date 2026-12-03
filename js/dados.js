@@ -20,7 +20,7 @@ const EMOBRAS = {
   Com o ID preenchido, o site pede consentimento antes de carregar o Analytics (LGPD)
   e registra o evento "clique_whatsapp" em cada botão de orçamento.
 */
-const ANALYTICS_ID = "G-J4T5DYD9JX";
+const ANALYTICS_ID = "G-ZFS9N42GPC";
 
 const SEDE = { nome: "Emobras, CIC", lat: -25.49, lon: -49.34 };
 
