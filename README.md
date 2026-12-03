@@ -1,6 +1,9 @@
 # EMOBRAS – Casas de tijolo ecológico
 
 Site da EMOBRAS, empreiteira de Curitiba especializada em casas de tijolo ecológico.
+
+Esse site foi feito por mim num freelance pro meu pai usando como base a versão acadêmica, com o intuíto de ser leve enxuto e responsívo sendo a primeira etapa do projeto de digitalização da emobras.
+
 No ar em **https://emobras.eco.br** (GitHub Pages com domínio próprio).
 
 ## Páginas
@@ -40,6 +43,7 @@ robots.txt  e sitemap.xml para o Google
 
 ## Versão acadêmica
 
-A versão de 12 páginas entregue na disciplina de Desenvolvimento Front-End para Web (Universidade Positivo, 2026), feita por Gustavo Volpato e Gustavo Salazar, continua no histórico do repositório, no commit [`6f25e1d`](../../tree/6f25e1d).
+A versão de 12 páginas entregue na disciplina de Desenvolvimento Front-End para Web (Universidade Positivo, 2026), feita por Gustavo Volpato e Gustavo Salazar, continua no histórico do repositório, no commit [`6f25e1d`](../../tree/6f25e1d). 
+
 
 Desenvolvido por Gustavo Volpato.
