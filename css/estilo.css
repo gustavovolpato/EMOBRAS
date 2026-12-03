@@ -128,10 +128,10 @@ em, .serif { font-style: normal; }
 .link-seta:hover svg { transform: translateX(4px); }
 
 /* ---------- Topo (barra branca, como no site original) ---------- */
-.topo { position: fixed; z-index: 1030; inset: 0 0 auto; color: var(--tinta); background: rgb(255 255 255 / .97); box-shadow: 0 1px 0 var(--linha-c), 0 8px 24px -20px rgb(94 83 75 / .5); }
+.topo { position: fixed; z-index: 1030; inset: 0 0 auto; color: var(--tinta); background: rgb(255 255 255 / .97); box-shadow: 0 1px 0 var(--linha-c), 0 8px 24px -20px rgb(94 83 75 / .5); transition: background .4s var(--ease), box-shadow .4s var(--ease); }
+.topo.solto { background: rgb(255 255 255 / .35); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 1px 0 rgb(255 255 255 / .3); }
 .topo-barra { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2rem; height: 76px; padding-inline: var(--gut); transition: height .4s var(--ease); }
 .solto .topo-barra { height: 66px; }
-@media (min-width: 62rem) { .topo { backdrop-filter: blur(10px); } }
 
 .marca { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.45rem; letter-spacing: -.02em; line-height: 1; color: var(--texto-c); }
 .marca svg { width: 36px; height: 36px; }

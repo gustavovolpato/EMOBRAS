@@ -40,7 +40,7 @@ const OBRAS = [
     fotos: ["matinhos-01", "matinhos-02", "matinhos-03", "matinhos-04", "matinhos-05", "matinhos-06", "matinhos-07", "matinhos-08", "matinhos-09"] },
   { id: "edelweiss", ano: 2012, nome: "Residencial Edelweiss", local: "Pinheirinho, Curitiba", tipo: "Condomínio", grupo: "residencial", lat: -25.52, lon: -49.3,
     texto: "Sobrado em condomínio fechado, com acabamento de alto padrão.",
-    fotos: [] },
+    fotos: ["edelweiss-01", "edelweiss-02", "edelweiss-03", "edelweiss-04", "edelweiss-05", "edelweiss-06", "edelweiss-07", "edelweiss-08", "edelweiss-09"] },
   { id: "campo-magro", ano: 2014, nome: "Casa em Campo Magro", local: "Campo Magro", tipo: "Casa de descanso", grupo: "campo", lat: -25.368, lon: -49.451,
     texto: "Casa de descanso registrada da primeira fiada ao forro de madeira.",
     fotos: ["campo-magro-01", "campo-magro-02", "campo-magro-03", "campo-magro-04", "campo-magro-05", "campo-magro-06", "campo-magro-07", "campo-magro-08", "campo-magro-09"] },
@@ -66,10 +66,10 @@ const OBRAS = [
     texto: "Acompanhamento técnico de obra com tijolo ecológico.", fotos: [] }
 ];
 
-/* Cartões que ocupam duas colunas na galeria. Com 7 obras com fotos e 2 destaques, a grade fecha certinho em 3 linhas;
+/* Cartões que ocupam duas colunas na galeria. Com 8 obras com fotos e 4 destaques, a grade fecha certinho em 4 linhas;
    a ordem dos cartões segue a ordem de OBRAS.
-   Edelweiss e Colombo estão sem fotos na galeria: as que temos são de 320 px e ficam borradas. */
-const GALERIA_DESTAQUES = ["abranches-sobrado", "quatro-barras"];
+   Colombo está sem fotos na galeria: as que temos são de 320 px e ficam borradas. */
+const GALERIA_DESTAQUES = ["abranches-sobrado", "quatro-barras", "campo-magro", "piraquara"];
 
 const GRUPOS_OBRA = [
   { id: "todas", nome: "Todas" },
