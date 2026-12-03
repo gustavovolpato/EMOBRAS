@@ -40,6 +40,6 @@ robots.txt  e sitemap.xml para o Google
 
 ## Versão acadêmica
 
-A versão de 12 páginas entregue na disciplina de Desenvolvimento Front-End para Web (Universidade Positivo, 2026), feita por Gustavo Volpato e Gustavo Salazar, está preservada na tag [`entrega-a1`](../../tree/entrega-a1).
+A versão de 12 páginas entregue na disciplina de Desenvolvimento Front-End para Web (Universidade Positivo, 2026), feita por Gustavo Volpato e Gustavo Salazar, continua no histórico do repositório, no commit [`6f25e1d`](../../tree/6f25e1d).
 
 Desenvolvido por Gustavo Volpato.
